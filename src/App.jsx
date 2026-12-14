@@ -2,14 +2,14 @@ import { useEffect, useState } from "react";
 
 // Replace these URLs with your own API endpoints
 const API = {
-  recipes: "https://your-api.com/recipes",
-  recipeById: "https://your-api.com/recipes/1",
-  createRecipe: "https://your-api.com/recipes",
+  recipes: "http://localhost:3000/recipes",
+  recipeById: "http://localhost:3000/recipes/1",
+  createRecipe: "http://localhost:3000/recipes",
 
-  users: "https://your-api.com/users",
-  createUser: "https://your-api.com/users",
+  users: "http://localhost:3000/users",
+  createUser: "http://localhost:3000/users",
 
-  categories: "https://your-api.com/categories",
+  categories: "http://localhost:3000/categories",
 };
 
 function Recipes() {
@@ -40,8 +40,12 @@ function Recipes() {
 }
 
 function AddRecipe() {
+  const [users, setUsers] = useState([]);
+  const [categories, setCategories] = useState([]);
   const [name, setName] = useState("");
   const [ingredients, setIngredients] = useState("");
+  const [authorId, setAuthorId] = useState("");
+  const [categoryId, setCategoryId] = useState("");
   const [instructions, setInstructions] = useState("");
 
   async function handleSubmit(event) {
@@ -55,12 +59,16 @@ function AddRecipe() {
       body: JSON.stringify({
         name,
         ingredients,
+        author_id: Number(authorId),
+        category_id: Number(categoryId),
         instructions,
       }),
     });
 
     setName("");
     setIngredients("");
+    setAuthorId("")
+    setCategoryId("");
     setInstructions("");
 
     alert("Recipe added!");
@@ -187,7 +195,7 @@ function Categories() {
 function App() {
   return (
     <main>
-      <h1>KitchenBase</h1>
+      <h1>MeowCanCook</h1>
       <p>A simple recipe collection.</p>
 
       <Recipes />
