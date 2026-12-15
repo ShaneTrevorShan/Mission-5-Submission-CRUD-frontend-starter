@@ -69,7 +69,7 @@ function AddRecipe() {
   async function handleSubmit(event) {
     event.preventDefault();
 
-    await fetch(API.createRecipe, {
+    const response = await fetch(API.createRecipe, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -82,6 +82,13 @@ function AddRecipe() {
         instructions,
       }),
     });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      alert(data.error || "Could not add recipe");
+      return;
+    }
 
     setName("");
     setIngredients("");
@@ -174,7 +181,7 @@ function AddUser() {
   async function handleSubmit(event) {
     event.preventDefault();
 
-    await fetch(API.createUser, {
+    const response = await fetch(API.createUser, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -184,6 +191,12 @@ function AddUser() {
         email,
       }),
     });
+    const data = await response.json();
+
+    if (!response.ok) {
+      alert(data.error || "Could not add user");
+      return;
+    }
 
     setName("");
     setEmail("");
