@@ -48,6 +48,18 @@ function AddRecipe() {
   const [categoryId, setCategoryId] = useState("");
   const [instructions, setInstructions] = useState("");
 
+  useEffect(() => {
+    fetch(API.users)
+      .then((response) => response.json())
+      .then((data) => setUsers(data));
+  }, []);
+
+  useEffect(() => {
+    fetch(API.categories)
+      .then((response) => response.json())
+      .then((data) => setCategories(data));
+  }, []);
+
   async function handleSubmit(event) {
     event.preventDefault();
 
@@ -79,23 +91,53 @@ function AddRecipe() {
       <h2>Add Recipe</h2>
 
       <form onSubmit={handleSubmit}>
-        <input
-          placeholder="Recipe name"
-          value={name}
-          onChange={(event) => setName(event.target.value)}
-        />
+        <label>Recipe:
+          <input
+            placeholder="Recipe name"
+            value={name}
+            onChange={(event) => setName(event.target.value)}
+          />
+        </label>
 
-        <textarea
-          placeholder="Ingredients"
-          value={ingredients}
-          onChange={(event) => setIngredients(event.target.value)}
-        />
+        <label>Ingredients:
+          <textarea
+            placeholder="Ingredients"
+            value={ingredients}
+            onChange={(event) => setIngredients(event.target.value)}
+          />
+        </label>
 
-        <textarea
-          placeholder="Instructions"
-          value={instructions}
-          onChange={(event) => setInstructions(event.target.value)}
-        />
+        <label>Author:
+          <select
+            value={authorId}
+            onChange={(event) => setAuthorId(event.target.value)}
+            required>
+            <option value="">Choose an author</option>
+            {users.map((user) => (
+              <option key={user.id} value={user.id}>{user.name}</option>
+            ))}
+          </select>
+        </label>
+
+        <label>Category:
+          <select
+            value={categoryId}
+            onChange={(event) => setCategoryId(event.target.value)}
+            required>
+            <option value="">Choose a category</option>
+            {categories.map((category) => (
+              <option key={category.id} value={category.id}>{category.name}</option>
+            ))}
+          </select>
+        </label>
+
+        <label>Instructions:
+          <textarea
+            placeholder="Instructions"
+            value={instructions}
+            onChange={(event) => setInstructions(event.target.value)}
+          />
+        </label>
 
         <button type="submit">Add Recipe</button>
       </form>
