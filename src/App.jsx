@@ -28,11 +28,16 @@ function Recipes() {
 
       {recipes.map((recipe) => (
         <article key={recipe.id}>
+          <div className="recipe-category-row">
+            <h3><span className="recipe-category">{recipe.category}</span></h3>
+          </div>
           <h3>{recipe.name}</h3>
+          <h4><strong>Ingredients: </strong></h4>
           <p>{recipe.ingredients}</p>
+          <h4><strong>Instructions: </strong></h4>
           <p>{recipe.instructions}</p>
           <small>
-            Author: {recipe.author} | Category: {recipe.category}
+            Author: {recipe.author}
           </small>
         </article>
       ))}
@@ -88,57 +93,51 @@ function AddRecipe() {
   }
 
   return (
-    <section>
+    <section className="add-recipe">
       <h2>Add Recipe</h2>
 
       <form onSubmit={handleSubmit}>
-        <label>Recipe:
-          <input
-            placeholder="Recipe name"
-            value={name}
-            onChange={(event) => setName(event.target.value)}
-          />
-        </label>
+        <input
+          placeholder="Recipe name"
+          value={name}
+          onChange={(event) => setName(event.target.value)}
+        />
 
-        <label>Ingredients:
-          <textarea
-            placeholder="Ingredients"
-            value={ingredients}
-            onChange={(event) => setIngredients(event.target.value)}
-          />
-        </label>
 
-        <label>Author:
-          <select
-            value={authorId}
-            onChange={(event) => setAuthorId(event.target.value)}
-            required>
-            <option value="">Choose an author</option>
-            {users.map((user) => (
-              <option key={user.id} value={user.id}>{user.name}</option>
-            ))}
-          </select>
-        </label>
+        <textarea
+          placeholder="Ingredients"
+          value={ingredients}
+          onChange={(event) => setIngredients(event.target.value)}
+        />
 
-        <label>Category:
-          <select
-            value={categoryId}
-            onChange={(event) => setCategoryId(event.target.value)}
-            required>
-            <option value="">Choose a category</option>
-            {categories.map((category) => (
-              <option key={category.id} value={category.id}>{category.name}</option>
-            ))}
-          </select>
-        </label>
 
-        <label>Instructions:
-          <textarea
-            placeholder="Instructions"
-            value={instructions}
-            onChange={(event) => setInstructions(event.target.value)}
-          />
-        </label>
+        <select
+          value={authorId}
+          onChange={(event) => setAuthorId(event.target.value)}
+          required>
+          <option value="">Choose an author</option>
+          {users.map((user) => (
+            <option key={user.id} value={user.id}>{user.name}</option>
+          ))}
+        </select>
+
+
+        <select
+          value={categoryId}
+          onChange={(event) => setCategoryId(event.target.value)}
+          required>
+          <option value="">Choose a category</option>
+          {categories.map((category) => (
+            <option key={category.id} value={category.id}>{category.name}</option>
+          ))}
+        </select>
+
+
+        <textarea
+          placeholder="Instructions"
+          value={instructions}
+          onChange={(event) => setInstructions(event.target.value)}
+        />
 
         <button type="submit">Add Recipe</button>
       </form>
@@ -156,7 +155,7 @@ function Users() {
   }, []);
 
   return (
-    <section>
+    <section className="users">
       <h2>Users</h2>
 
       {users.map((user) => (
@@ -193,7 +192,7 @@ function AddUser() {
   }
 
   return (
-    <section>
+    <section className="add-users">
       <h2>Add User</h2>
 
       <form onSubmit={handleSubmit}>
@@ -225,7 +224,7 @@ function Categories() {
   }, []);
 
   return (
-    <section>
+    <section className="categories">
       <h2>Categories</h2>
 
       {categories.map((category) => (
@@ -238,16 +237,26 @@ function Categories() {
 function App() {
   return (
     <main>
-      <h1>MeowCanCook</h1>
-      <p>A simple recipe collection.</p>
+      <header className="header">
+        <h1><img src="/MeowCanCook.png" alt="" />MeowCanCook</h1>
+        <p>A simple recipe collection...even a cat can cook.</p>
+      </header>
 
-      <Recipes />
-      <AddRecipe />
+      <div className="layout">
+        <aside className="left-panel">
+          <AddUser />
+          <AddRecipe />
+        </aside>
 
-      <Users />
-      <AddUser />
+        <div className="middle-panel">
+          <Recipes />
+        </div>
 
-      <Categories />
+        <aside className="right-panel">
+          <Users />
+          <Categories />
+        </aside>
+      </div>
     </main>
   );
 }
