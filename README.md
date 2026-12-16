@@ -57,12 +57,12 @@ Example request body:
 9. **GET /categories**— Returns all categories.
 
 ## Database setup
-Put .env in .gitignore. .env stores database URL with Supabase connection string. This is a sensitive information, so it should not be in readme or pushed into Github. Create users, categories and recipes tables in Supabase as database setup. Connect and paste the shared pooler URL with your password into DATABASE_URL in Backend's .env file. 
+Put .env in .gitignore. Copy the connection string from Supabase and put it in Backend's .env DATABASE_URL. Connection string is different for everyone. This is sensitive information, so never put it in readme or push .env into Github. Create users, categories and recipes tables as well as the required sample rows in Supabase as database setup.  
 
 ## Run locally
-1. Frontend folder- npm install the neccessary modules and run dev. Frontend runs on localhost:5173. Get API URL from Railway to connect to the backend. Save and push to Github.
-2. Backend folder - npm install express, pg, dotenv and cors. Create .env and .gitignore. Never put in readme or push to Github as it is private. Run npm run dev. Create a port so the API listens localhost 3000. Build route: users support GET and POST, recipe supports GET, POST, PUT and DELETE, categories support GET. Make sure to catch the errors for corresponding status i.e 500 for server issues, 404 recipe not found etc. 
+1. Frontend folder- run npm install to install neccessary modules and npm run dev. Frontend runs on localhost:5173. 5173 is the default port. 
+2. Backend folder - run npm install to install neccessary modules and npm run dev. Create .env with DATABASE_URL and ensure it is in .gitignore. Backend runs the API on localhost 3000. 3000 is a fallback port. Railway will provide a PORT after deployment. 
 
 ## Deployment
-1. Create a new project in Railway and connect Backend project from Github Repository. Set variable for DATABASE_URL as private variable on the Backend service. Deploy the project. Generate domain in settings and put the URL in Frontend's API URL so Express server must listen on it in production with 3000 as local fallback. 
-2. Deploy Frontend to Vercel. Use Vite API URL as Railway Backend's public domain. Never use database URL.
+1. Backend - Create a new project in Railway and connect Backend project from Github Repository. Set variable for DATABASE_URL as private variable on the Backend service. Deploy the project. Express server must listens on Railway's PORT value in production, using 3000 as local fallback. 
+2. Frontend - Deploy Frontend to Vercel. Set VITE_API_URL using Railway Backend's public domain. It tells the Frontend where to send API requests. Never use database URL as it is only for Backend. Any changes to the environment variables, Vercel will need to have a new deployment. 
