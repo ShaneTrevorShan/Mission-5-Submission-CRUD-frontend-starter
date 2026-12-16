@@ -46,6 +46,101 @@ function Recipes() {
   );
 }
 
+function Users() {
+  const [users, setUsers] = useState([]);
+
+  useEffect(() => {
+    fetch(API.users)
+      .then((response) => response.json())
+      .then((data) => setUsers(data));
+  }, []);
+
+  return (
+    <section className="users">
+      <h2>Users</h2>
+
+      {users.map((user) => (
+        <p key={user.id}>
+          {user.name} - {user.email}
+        </p>
+      ))}
+    </section>
+  );
+}
+
+function Categories() {
+  const [categories, setCategories] = useState([]);
+
+  useEffect(() => {
+    fetch(API.categories)
+      .then((response) => response.json())
+      .then((data) => setCategories(data));
+  }, []);
+
+  return (
+    <section className="categories">
+      <h2>Categories</h2>
+
+      {categories.map((category) => (
+        <p key={category.id}>{category.name}</p>
+      ))}
+    </section>
+  );
+}
+
+function AddUser() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+
+    const response = await fetch(API.createUser, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        name,
+        email,
+      }),
+    });
+    const data = await response.json();
+
+    if (!response.ok) {
+      alert(data.error || "Could not add user");
+      return;
+    }
+
+    setName("");
+    setEmail("");
+
+    alert("User added!");
+  }
+
+  return (
+    <section className="add-users">
+      <h2>Add User</h2>
+
+      <form onSubmit={handleSubmit}>
+        <input
+          placeholder="Name"
+          value={name}
+          onChange={(event) => setName(event.target.value)}
+        />
+
+        <input
+          placeholder="Email"
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
+        />
+
+        <button type="submit">Add User</button>
+      </form>
+    </section>
+  );
+}
+
 function AddRecipe() {
   const [users, setUsers] = useState([]);
   const [categories, setCategories] = useState([]);
@@ -149,101 +244,6 @@ function AddRecipe() {
 
         <button type="submit">Add Recipe</button>
       </form>
-    </section>
-  );
-}
-
-function Users() {
-  const [users, setUsers] = useState([]);
-
-  useEffect(() => {
-    fetch(API.users)
-      .then((response) => response.json())
-      .then((data) => setUsers(data));
-  }, []);
-
-  return (
-    <section className="users">
-      <h2>Users</h2>
-
-      {users.map((user) => (
-        <p key={user.id}>
-          {user.name} - {user.email}
-        </p>
-      ))}
-    </section>
-  );
-}
-
-function AddUser() {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-
-  async function handleSubmit(event) {
-    event.preventDefault();
-
-    const response = await fetch(API.createUser, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        name,
-        email,
-      }),
-    });
-    const data = await response.json();
-
-    if (!response.ok) {
-      alert(data.error || "Could not add user");
-      return;
-    }
-
-    setName("");
-    setEmail("");
-
-    alert("User added!");
-  }
-
-  return (
-    <section className="add-users">
-      <h2>Add User</h2>
-
-      <form onSubmit={handleSubmit}>
-        <input
-          placeholder="Name"
-          value={name}
-          onChange={(event) => setName(event.target.value)}
-        />
-
-        <input
-          placeholder="Email"
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-        />
-
-        <button type="submit">Add User</button>
-      </form>
-    </section>
-  );
-}
-
-function Categories() {
-  const [categories, setCategories] = useState([]);
-
-  useEffect(() => {
-    fetch(API.categories)
-      .then((response) => response.json())
-      .then((data) => setCategories(data));
-  }, []);
-
-  return (
-    <section className="categories">
-      <h2>Categories</h2>
-
-      {categories.map((category) => (
-        <p key={category.id}>{category.name}</p>
-      ))}
     </section>
   );
 }
