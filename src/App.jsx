@@ -248,6 +248,29 @@ function AddRecipe() {
   );
 }
 
+/*const [ currentUser, setCurrentUser ] = useState(null);
+const [ loginName, setLoginName ] = useState("");
+const [ loginPassword, setLoginPassword ] = useState("");
+const [ loginStatus, setLoginStatus ] = useState("Not logged in");
+function login() {
+  fetch(`${API_BASE_URL}/login`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name: loginName, password: loginPassword }),
+  })
+    .then((res) => res.json().then((data) => ({ ok: res.ok, data })))
+    .then(({ ok, data }) => {
+      if (ok) {
+        setCurrentUser(data)
+        setLoginStatus(`Logged in as ${data.name}`)
+      } else {
+        setCurrentUser(null)
+        setLoginStatus(data.error)
+      }
+    })
+    .catch((err) => console.error(err))
+}*/
+
 function App() {
   return (
     <main>
