@@ -1,17 +1,16 @@
 import { useEffect, useState } from "react";
 import "./App.css";
-const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
 
 // Replace these URLs with your own API endpoints
 const API = {
-  recipes: `${API_BASE_URL}/recipes`,
-  recipeById: `${API_BASE_URL}/recipes/1`,
-  createRecipe: `${API_BASE_URL}/recipes`,
+  recipes: "https://mission-5-submission-backend-starter-production.up.railway.app/recipes",
+  recipeById: "https://mission-5-submission-backend-starter-production.up.railway.app/recipes/1",
+  createRecipe: "https://mission-5-submission-backend-starter-production.up.railway.app/recipes",
 
-  users: `${API_BASE_URL}/users`,
-  createUser: `${API_BASE_URL}/users`,
+  users: "https://mission-5-submission-backend-starter-production.up.railway.app/users",
+  createUser: "https://mission-5-submission-backend-starter-production.up.railway.app/users",
 
-  categories: `${API_BASE_URL}/categories`,
+  categories: "https://mission-5-submission-backend-starter-production.up.railway.app/categories",
 };
 
 function Recipes() {
